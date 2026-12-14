@@ -1,0 +1,353 @@
+<html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The World of Abby | Hobbies</title>
+
+<link rel="icon" type="image/png" href="sakura.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+<div id="live-timezone"></div>
+
+<div class="nav">
+
+<a class="logo" href="index.html">
+The World of Abby ♡
+</a>
+
+<nav>
+
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT ME</a>
+<a class="active" href="hobbies.html">HOBBIES</a>
+<a href="education.html">EDUCATION</a>
+<a href="experience.html">EXPERIENCE</a>
+<a href="gallery.html">GALLERY</a>
+<a href="contact.html">CONTACT</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<!-- PAGE INTRODUCTION -->
+
+<section class="page-head">
+
+<p class="eyebrow">THINGS THAT I LOVE</p>
+
+<h1>My Hobbies &amp; <span>Interests ♡</span></h1>
+
+<p>A few little things that make my days more enjoyable.</p>
+
+</section>
+
+
+<!-- HOBBIES -->
+
+<main class="wrap">
+
+<div class="hobby-grid">
+
+
+<!-- WATCHING K-DRAMAS -->
+
+<article class="hobby-card">
+
+<button class="hobby-picture"
+onclick="openModal('dramaModal')"
+aria-label="View my favourite K-Dramas">
+
+<img src="kdrama.jpeg"
+alt="Watching Korean dramas">
+
+<span class="hobby-overlay">
+View My Favourites ♡
+</span>
+
+</button>
+
+<div class="hobby-content">
+
+<h2>Watching K-Dramas</h2>
+
+<p>
+I enjoy watching Korean dramas during my free
+time. I love following different storylines,
+getting to know the characters and experiencing
+the emotions in each drama. It is one of my
+favourite ways to relax after a busy day.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- COOKING -->
+
+<article class="hobby-card">
+
+<button class="hobby-picture"
+onclick="openModal('cookingModal')"
+aria-label="View my favourite dishes">
+
+<img src="cook.jpeg"
+alt="Cooking food">
+
+<span class="hobby-overlay">
+View My Favourite Dishes ♡
+</span>
+
+</button>
+
+<div class="hobby-content">
+
+<h2>Cooking</h2>
+
+<p>
+Cooking is another activity that I enjoy.
+I like preparing food, trying different recipes
+and learning how to make new dishes. It is
+enjoyable to experiment with ingredients and
+share the food I make with people around me.
+</p>
+
+</div>
+
+</article>
+
+</div>
+
+</main>
+
+
+<!-- K-DRAMA POPUP -->
+
+<dialog class="favourite-modal" id="dramaModal">
+
+<div class="favourite-content">
+
+<button class="favourite-close"
+onclick="closeModal('dramaModal')"
+aria-label="Close popup">
+
+&times;
+
+</button>
+
+<p class="eyebrow">JUST ONE MORE EPISODE...</p>
+
+<h2>My Favourite K-Dramas ♡</h2>
+
+
+<div class="favourite-grid">
+
+<!-- FIRST DRAMA -->
+
+<div class="favourite-item">
+
+<img src="drama1.jpg"
+alt="True Beauty">
+
+<h3>True Beauty</h3>
+
+</div>
+
+
+<!-- SECOND DRAMA -->
+
+<div class="favourite-item">
+
+<img src="drama2.jpg"
+alt="Goblin">
+
+<h3>Goblin</h3>
+
+</div>
+
+
+<!-- THIRD DRAMA -->
+
+<div class="favourite-item">
+
+<img src="drama3.jpg"
+alt="My Demon">
+
+<h3>My Demon</h3>
+
+
+</div>
+
+</div>
+
+
+</dialog>
+
+
+<!-- COOKING POPUP -->
+
+<dialog class="favourite-modal" id="cookingModal">
+
+<div class="favourite-content">
+
+<button class="favourite-close"
+onclick="closeModal('cookingModal')"
+aria-label="Close popup">
+
+&times;
+
+</button>
+
+<p class="eyebrow">MADE WITH LOVE</p>
+
+<h2>My Favourite Dishes ♡</h2>
+
+
+<div class="favourite-grid">
+
+<!-- FIRST FOOD -->
+
+<div class="favourite-item food-picture">
+
+<img src="cook1.jpg"
+alt="Spaghetti Carbonara">
+
+<h3>Spaghetti Carbonara</h3>
+
+</div>
+
+
+<!-- SECOND FOOD -->
+
+<div class="favourite-item food-picture">
+
+<img src="cook2.jpg"
+alt="Fried Rice">
+
+<h3>Steaks</h3>
+
+</div>
+
+
+<!-- THIRD FOOD -->
+
+<div class="favourite-item food-picture">
+
+<img src="cook3.jpg"
+alt="Butter Chicken">
+
+<h3>Laksa Sarawak</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</dialog>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+This website is developed to fulfil an individual
+assignment for IMD318.
+</p>
+
+<p>Created by Venissa Elsie Anna Salbisto. © 2026</p>
+
+</footer>
+
+
+<!-- LIVE TIME AND DATE -->
+
+<script>
+
+function updateLiveTime() {
+
+const now = new Date();
+
+const options = {
+
+weekday: 'long',
+year: 'numeric',
+month: 'long',
+day: 'numeric',
+hour: '2-digit',
+minute: '2-digit',
+second: '2-digit',
+timeZoneName: 'short'
+
+};
+
+document.getElementById('live-timezone').textContent =
+now.toLocaleString('en-US', options);
+
+}
+
+updateLiveTime();
+
+setInterval(updateLiveTime, 1000);
+
+</script>
+
+
+<!-- POPUP JAVASCRIPT -->
+
+<script>
+
+function openModal(id) {
+
+const modal = document.getElementById(id);
+
+modal.showModal();
+
+}
+
+
+function closeModal(id) {
+
+const modal = document.getElementById(id);
+
+modal.close();
+
+}
+
+
+/* CLICK OUTSIDE TO CLOSE */
+
+document.querySelectorAll(".favourite-modal").forEach(modal => {
+
+modal.addEventListener("click", function(event) {
+
+if (event.target === modal) {
+
+modal.close();
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
